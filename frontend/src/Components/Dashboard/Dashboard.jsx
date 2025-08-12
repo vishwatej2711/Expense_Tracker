@@ -12,7 +12,10 @@ function Dashboard() {
     useEffect(() => {
         getIncomes()
         getExpenses()
-    }, [])
+    }, []);
+
+    const user = JSON.parse(localStorage.getItem('user'));
+
 
     return (
         <DashboardStyled>
@@ -47,19 +50,19 @@ function Dashboard() {
                         <h2 className="salary-title">Min <span>Salary</span>Max</h2>
                         <div className="salary-item">
                             <p>
-                                ${Math.min(...incomes.map(item => item.amount))}
+                                ₹{Math.min(...incomes.map(item => item.amount))}
                             </p>
                             <p>
-                                ${Math.max(...incomes.map(item => item.amount))}
+                                ₹{Math.max(...incomes.map(item => item.amount))}
                             </p>
                         </div>
                         <h2 className="salary-title">Min <span>Expense</span>Max</h2>
                         <div className="salary-item">
                             <p>
-                                ${Math.min(...expenses.map(item => item.amount))}
+                                ₹{Math.min(...expenses.map(item => item.amount))}
                             </p>
                             <p>
-                                ${Math.max(...expenses.map(item => item.amount))}
+                                {Math.max(...expenses.map(item => item.amount))}
                             </p>
                         </div>
                     </div>
@@ -70,78 +73,109 @@ function Dashboard() {
 }
 
 const DashboardStyled = styled.div`
-    .stats-con{
+  .stats-con {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2.5rem;
+    color: #0f172a;
+
+    .chart-con {
+      grid-column: 1 / 4;
+      height: auto;
+
+      .amount-con {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 2rem;
-        .chart-con{
-            grid-column: 1 / 4;
-            height: 400px;
-            .amount-con{
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 2rem;
-                margin-top: 2rem;
-                .income, .expense{
-                    grid-column: span 2;
-                }
-                .income, .expense, .balance{
-                    background: #FCF6F9;
-                    border: 2px solid #FFFFFF;
-                    box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.06);
-                    border-radius: 20px;
-                    padding: 1rem;
-                    p{
-                        font-size: 3.5rem;
-                        font-weight: 700;
-                    }
-                }
+        margin-top: 2rem;
 
-                .balance{
-                    grid-column: 2 / 4;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: center;
-                    align-items: center;
-                    p{
-                        color: var(--color-green);
-                        opacity: 0.6;
-                        font-size: 4.5rem;
-                    }
-                }
-            }
+        .income,
+        .expense,
+        .balance {
+          background: rgba(255, 255, 255, 0.15);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          border-radius: 20px;
+          padding: 2rem;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+          backdrop-filter: blur(12px);
+          transition: all 0.3s ease;
+          cursor: default;
+
+          &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+          }
+
+          h2 {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+          }
+
+          p {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f172a;
+          }
         }
 
-        .history-con{
-            grid-column: 4 / -1;
-            h2{
-                margin: 1rem 0;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-            }
-            .salary-title{
-                font-size: 1.2rem;
-                span{
-                    font-size: 1.8rem;
-                }
-            }
-            .salary-item{
-                background: #FCF6F9;
-                border: 2px solid #FFFFFF;
-                box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.06);
-                padding: 1rem;
-                border-radius: 20px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                p{
-                    font-weight: 600;
-                    font-size: 1.6rem;
-                }
-            }
+        .income p {
+          color: #10b981;
         }
+
+        .expense p {
+          color: #ef4444;
+        }
+
+        .balance p {
+          color: #3b82f6;
+        }
+      }
     }
+
+    .history-con {
+      grid-column: 4 / -1;
+
+      h2 {
+        margin: 1rem 0;
+        font-size: 1.2rem;
+        color: #1d4ed8;
+      }
+
+      .salary-title {
+        font-weight: 600;
+        font-size: 1.2rem;
+        margin-top: 1.5rem;
+
+        span {
+          font-size: 1.4rem;
+          color: #22d3ee;
+          margin: 0 0.3rem;
+        }
+      }
+
+      .salary-item {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        border-radius: 16px;
+        padding: 1.2rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.5rem;
+        backdrop-filter: blur(10px);
+
+        p {
+          font-weight: 600;
+          font-size: 1.4rem;
+          color: #1e293b;
+        }
+      }
+    }
+  }
 `;
+
+
 
 export default Dashboard
